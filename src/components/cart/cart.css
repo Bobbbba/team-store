@@ -255,3 +255,6 @@
     color: #666;
     font-weight: bold;
 }
+.confirm-modal.hidden {
+    display: none !important;
+}
