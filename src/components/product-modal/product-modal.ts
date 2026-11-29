@@ -67,7 +67,18 @@ export function initProductModal() {
         if (currentProduct) {
             addItem(currentProduct, 'default', 'default', 1);
 
-            renderCartItems();
+            const cartContainer = document.getElementById('cart-items-container');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total-price');
+            const cartPanel = document.getElementById('cart-panel');
+            const cartOverlay = document.getElementById('cart-overlay');
+
+            if (cartContainer && cartCount && cartTotal) {
+                renderCartItems(cartContainer, cartCount, cartTotal);
+            }
+
+            cartPanel?.classList.add('open');
+            cartOverlay?.classList.remove('hidden');
 
             closeModal();
         }
