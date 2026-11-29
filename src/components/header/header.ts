@@ -39,6 +39,12 @@ function generationHeader() {
     cartIcon.classList.add('header__cart-icon');
     cartIcon.textContent = '🛒';
 
+    cart.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        window.dispatchEvent(new Event('open-cart'));
+    });
+
     cart.append(cartIcon);
 
     header.append(logo, navigation, cart);

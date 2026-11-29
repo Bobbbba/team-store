@@ -6,6 +6,7 @@ import { generationFooter } from './components/footer/footer';
 import { renderSlider } from './components/slider/slider';
 import { renderCategories } from './components/categories/categories';
 import { renderPopular } from './components/popular/popular';
+import { initCartUI } from './components/cart/cartUI';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 
@@ -13,4 +14,5 @@ if (!app) {
     throw new Error('App element not found');
 }
 
-app.append(generationHeader(), renderSlider(), renderCategories(), renderPopular(), generationFooter());
+app.append(generationHeader(), renderSlider(), renderCategories(), renderPopular(), generationFooter(), initCartUI());
+
