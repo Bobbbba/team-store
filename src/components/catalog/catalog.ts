@@ -1,19 +1,16 @@
 import { products } from '../../types/product';
 import { renderCatalogFilters } from '../catalog-filters/catalog-filters';
-import { generationFooter } from '../footer/footer';
-import { generationHeader } from '../header/header';
 import { renderProductsList } from '../product-list/product-list';
-import { renderSlider } from '../slider/slider';
 import './catalog.css';
 
 function renderCatalog() {
-    const app = document.querySelector<HTMLDivElement>('#app');
+    const page = document.querySelector<HTMLDivElement>('#page');
 
-    if (!app) {
-        throw new Error('App element not found');
+    if (!page) {
+        throw new Error('Page element not found');
     }
 
-    app.replaceChildren();
+    page.replaceChildren();
 
     const catalog = document.createElement('section');
     catalog.classList.add('catalog');
@@ -29,7 +26,7 @@ function renderCatalog() {
 
     catalog.append(catalogFilters, productsContainer);
 
-    app.append(generationHeader(), renderSlider(), catalog, generationFooter());
+    page.append(catalog);
 }
 
 export { renderCatalog };

@@ -21,8 +21,8 @@ export const navigationItems: NavigationItem[] = [
         image: 'src/components/categories/images/new.png',
     },
     {
-        title: 'Акции',
-        href: '/sale',
+        title: 'Каталог',
+        href: '/catalog',
         image: 'src/components/categories/images/sale.png',
     },
 ];
