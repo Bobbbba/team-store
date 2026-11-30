@@ -1,5 +1,7 @@
 import { ProductBase } from '../../types/product';
+import { Product } from '../../types';
 import './product-card.css';
+import { openProductModal } from '../product-modal/product-modal';
 
 function renderProductCard({ id, title, image, available, price, href, isNew }: ProductBase) {
     const productCard = document.createElement('article');
@@ -56,6 +58,22 @@ function renderProductCard({ id, title, image, available, price, href, isNew }: 
     cartButton.setAttribute('aria-label', 'Добавить в корзину');
 
     buttons.append(detailsButton, cartButton);
+
+    detailsButton.addEventListener('click', (e) => {
+        e.stopPropagation();
+
+        openProductModal({
+            id,
+            title,
+            price,
+            image,
+            available,
+            category: 'default',
+            gallery: [image],
+            sizes: [],
+            colors: [],
+        } as unknown as Product);
+    });
 
     productCard.append(productImage, productTitle, productAvailability, productPrice, buttons);
 

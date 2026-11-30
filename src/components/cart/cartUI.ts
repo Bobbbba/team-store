@@ -9,7 +9,6 @@ export function renderCartItems(container: HTMLElement, countEl: HTMLElement, to
     countEl.textContent = `${getTotalCount()} товар(а)`;
     totalEl.textContent = `${getTotalPrice().toFixed(2)} BYN`;
 
-    // Очищаем контейнер
     container.replaceChildren();
 
     if (items.length === 0) {
@@ -20,7 +19,6 @@ export function renderCartItems(container: HTMLElement, countEl: HTMLElement, to
         return;
     }
 
-    // Отрисовка товаров (ТОГО, ЧЕГО НЕ ХВАТАЛО)
     items.forEach((item) => {
         const itemDiv = document.createElement('div');
         itemDiv.className = 'cart-item';
@@ -56,12 +54,10 @@ export function initCartUI() {
     overlay.id = 'cart-overlay';
     overlay.className = 'cart-overlay hidden';
 
-    // 2. Сама панель корзины
     const panel = document.createElement('aside');
     panel.id = 'cart-panel';
     panel.className = 'cart-panel';
 
-    // 3. Шапка
     const header = document.createElement('div');
     header.className = 'cart-header';
 
@@ -89,19 +85,16 @@ export function initCartUI() {
     headerActions.append(clearBtn, closeBtn);
     header.append(h2, headerActions);
 
-    // 4. Список товаров
     const itemsContainer = document.createElement('div');
     itemsContainer.id = 'cart-items-container';
     itemsContainer.className = 'cart-items';
 
-    // 5. Футер
     const footer = document.createElement('div');
     footer.className = 'cart-footer';
 
     const summary = document.createElement('div');
     summary.className = 'cart-footer__summary';
 
-    // 5.1. Всего
     const rowTotal = document.createElement('div');
     rowTotal.className = 'cart-footer__row';
     rowTotal.innerHTML = '<span>Всего:</span>'; // Тут можно оставить, т.к. статика
@@ -111,7 +104,6 @@ export function initCartUI() {
     totalPriceSpan.textContent = '0 BYN';
     rowTotal.append(totalPriceSpan);
 
-    // 5.2. Старая цена
     const rowOld = document.createElement('div');
     rowOld.className = 'cart-footer__row cart-footer__row--old';
     const oldPriceSpan = document.createElement('span');
@@ -119,7 +111,6 @@ export function initCartUI() {
     oldPriceSpan.textContent = '0 BYN';
     rowOld.append(oldPriceSpan);
 
-    // 5.3. Экономия
     const rowSavings = document.createElement('div');
     rowSavings.className = 'cart-footer__row cart-footer__row--savings';
     const savingsText = document.createElement('span');
@@ -132,7 +123,6 @@ export function initCartUI() {
 
     summary.append(rowTotal, rowOld, rowSavings);
 
-    // 5.4. Кнопки в футере
     const footerButtons = document.createElement('div');
     footerButtons.className = 'cart-footer__buttons';
 
@@ -147,7 +137,6 @@ export function initCartUI() {
 
     footerButtons.append(checkoutBtn, linkToCart);
 
-    // 5.5. Платежные системы (Visa/MC)
     const payments = document.createElement('div');
     payments.className = 'cart-footer__payments';
     const visa = document.createElement('span');
@@ -158,7 +147,6 @@ export function initCartUI() {
 
     footer.append(summary, footerButtons, payments);
 
-    // Собираем корзину (ДОБАВЛЕНА МОДАЛКА ПОДТВЕРЖДЕНИЯ)
     const confirmModal = document.createElement('div');
     confirmModal.id = 'confirm-modal';
     confirmModal.className = 'confirm-modal hidden';
@@ -189,8 +177,6 @@ export function initCartUI() {
     panel.append(header, itemsContainer, footer, confirmModal);
     cartRoot.append(overlay, panel);
 
-    // --- Обработчики событий ---
-    // Убираем повторный поиск элементов, используем те, что создали выше!
     const closeCart = () => {
         panel.classList.remove('open');
         overlay.classList.add('hidden');
@@ -199,7 +185,6 @@ export function initCartUI() {
     closeBtn.addEventListener('click', closeCart);
     overlay.addEventListener('click', closeCart);
 
-    // Логика модалки подтверждения
     clearBtn.addEventListener('click', () => {
         confirmModal.classList.remove('hidden');
     });
@@ -214,27 +199,6 @@ export function initCartUI() {
         confirmModal.classList.add('hidden');
     });
 
-    // Открытие корзины
-    // document.addEventListener('click', (e) => {
-    //     const target = e.target as HTMLElement;
-    //     if (target.closest('.header__cart')) {
-    //         e.preventDefault();
-    //         // Ищем элементы в документе, так как cartRoot будет вставлен через main.ts
-    //         const currentPanel = document.getElementById('cart-panel');
-    //         const currentOverlay = document.getElementById('cart-overlay');
-
-    //         const currentContainer = document.getElementById('cart-items-container');
-    //         const currentCount = document.getElementById('cart-count');
-    //         const currentTotal = document.getElementById('cart-total-price');
-
-    //         currentPanel?.classList.add('open');
-    //         currentOverlay?.classList.remove('hidden');
-
-    //         if (currentContainer && currentCount && currentTotal) {
-    //             renderCartItems(currentContainer, currentCount, currentTotal);
-    //         }
-    //     }
-    // });
     window.addEventListener('open-cart', () => {
         panel.classList.add('open');
         overlay.classList.remove('hidden');
