@@ -127,3 +127,5 @@ Changes are submitted through Pull Requests to `develop` and reviewed by team me
 ## Team
 
 Developed collaboratively as part of the Rolling Scopes School Full Stack Engineering course.
+
+## - Проект готов к деплою
