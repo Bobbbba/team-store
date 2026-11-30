@@ -95,7 +95,7 @@ export const products: ProductBase[] = [
         isNew: true,
         isPopular: false,
         gender: 'women',
-        category: 'tops',
+        category: 'sportswear',
     },
     {
         id: 7,
@@ -107,7 +107,7 @@ export const products: ProductBase[] = [
         isNew: false,
         isPopular: true,
         gender: 'women',
-        category: 'tops',
+        category: 'sportswear',
     },
     {
         id: 8,
@@ -131,7 +131,7 @@ export const products: ProductBase[] = [
         isNew: false,
         isPopular: true,
         gender: 'men',
-        category: 'undershirts',
+        category: 'underwear',
     },
     {
         id: 10,
