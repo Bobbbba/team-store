@@ -1,7 +1,6 @@
 import { ProductBase } from '../../types/product';
-import { Product } from '../../types';
 import './product-card.css';
-import { openProductModal } from '../product-modal/product-modal';
+import { addProductToCart, openProductModal } from '../product-modal/product-modal';
 
 function renderProductCard({ id, title, image, available, price, href, isNew }: ProductBase) {
     const productCard = document.createElement('article');
@@ -59,9 +58,7 @@ function renderProductCard({ id, title, image, available, price, href, isNew }: 
 
     buttons.append(detailsButton, cartButton);
 
-    detailsButton.addEventListener('click', (e) => {
-        e.stopPropagation();
-
+    detailsButton.addEventListener('click', () => {
         openProductModal({
             id,
             title,
@@ -72,7 +69,21 @@ function renderProductCard({ id, title, image, available, price, href, isNew }: 
             gallery: [image],
             sizes: [],
             colors: [],
-        } as unknown as Product);
+        });
+    });
+
+    cartButton.addEventListener('click', () => {
+        addProductToCart({
+            id,
+            title,
+            price,
+            image,
+            available,
+            category: 'default',
+            gallery: [image],
+            sizes: [],
+            colors: [],
+        });
     });
 
     productCard.append(productImage, productTitle, productAvailability, productPrice, buttons);

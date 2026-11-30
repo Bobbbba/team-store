@@ -18,6 +18,7 @@ export interface Product {
     colors: {
         name: string; // "тёмно-синий"
     }[];
+    description?: string;
 }
 
 // Интерфейс для корзины
