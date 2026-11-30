@@ -1,4 +1,5 @@
 import { navigationItems } from '../../constants/navigation';
+import { renderCatalog } from '../catalog/catalog';
 import './header.css';
 
 function generationHeader() {
@@ -25,6 +26,13 @@ function generationHeader() {
         link.href = href;
         link.textContent = title;
 
+        if (href === '/catalog') {
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                renderCatalog();
+            });
+        }
+
         item.append(link);
         navigationList.append(item);
     });
@@ -34,18 +42,6 @@ function generationHeader() {
     const cart = document.createElement('a');
     cart.classList.add('header__cart');
     cart.href = '/cart';
-
-    const cartIcon = document.createElement('span');
-    cartIcon.classList.add('header__cart-icon');
-    cartIcon.textContent = '🛒';
-
-    cart.addEventListener('click', (e) => {
-        e.preventDefault();
-
-        window.dispatchEvent(new Event('open-cart'));
-    });
-
-    cart.append(cartIcon);
 
     header.append(logo, navigation, cart);
 
