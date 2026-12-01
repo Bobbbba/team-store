@@ -4,25 +4,30 @@ interface NavigationItem {
     image: string;
 }
 
+import womenImage from './images/women.png';
+import menImage from './images/men.png';
+import newImage from './images/new.png';
+import saleImage from './images/sale.png';
+
 export const navigationItems: NavigationItem[] = [
     {
         title: 'Женщинам',
-        href: '/women',
-        image: 'src/components/categories/images/women.png',
+        href: 'women',
+        image: womenImage,
     },
     {
         title: 'Мужчинам',
-        href: '/men',
-        image: 'src/components/categories/images/men.png',
+        href: 'men',
+        image: menImage,
     },
     {
         title: 'Новинки',
-        href: '/new',
-        image: 'src/components/categories/images/new.png',
+        href: 'new',
+        image: newImage,
     },
     {
         title: 'Каталог',
-        href: '/catalog',
-        image: 'src/components/categories/images/sale.png',
+        href: 'catalog',
+        image: saleImage,
     },
 ];
