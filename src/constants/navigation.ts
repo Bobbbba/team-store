@@ -26,7 +26,7 @@ export const navigationItems: NavigationItem[] = [
     },
     {
         title: 'Каталог',
-        href: `${import.meta.env.BASE_URL}catalog`,
+        href: import.meta.env.BASE_URL,
         image: saleImage,
     },
 ];

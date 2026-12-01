@@ -31,11 +31,11 @@ import image4 from '../asset/image/image4.png';
 import image5 from '../asset/image/image5.png';
 import image6 from '../asset/image/image6.png';
 import image7 from '../asset/image/image7.png';
-import menImage1 from '../asset/image/men-image1.png';
-import menImage2 from '../asset/image/men-image2.png';
-import menImage3 from '../asset/image/men-image3.png';
-import menImage4 from '../asset/image/men-image4.png';
-import menImage5 from '../asset/image/men-image5.png';
+import menImage1 from '../asset/image/image7.png';
+import menImage2 from '../asset/image/image7.png';
+import menImage3 from '../asset/image/image7.png';
+import menImage4 from '../asset/image/image7.png';
+import menImage5 from '../asset/image/image7.png';
 
 export const products: ProductBase[] = [
     {
