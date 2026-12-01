@@ -3,31 +3,30 @@ interface NavigationItem {
     href: string;
     image: string;
 }
-
-import womenImage from './images/women.png';
-import menImage from './images/men.png';
-import newImage from './images/new.png';
-import saleImage from './images/sale.png';
+import womenImage from '../components/categories/images/women.png';
+import menImage from '../components/categories/images/men.png';
+import newImage from '../components/categories/images/new.png';
+import saleImage from '../components/categories/images/sale.png';
 
 export const navigationItems: NavigationItem[] = [
     {
         title: 'Женщинам',
-        href: 'women',
+        href: `${import.meta.env.BASE_URL}women`,
         image: womenImage,
     },
     {
         title: 'Мужчинам',
-        href: 'men',
+        href: `${import.meta.env.BASE_URL}men`,
         image: menImage,
     },
     {
         title: 'Новинки',
-        href: 'new',
+        href: `${import.meta.env.BASE_URL}new`,
         image: newImage,
     },
     {
         title: 'Каталог',
-        href: 'catalog',
+        href: `${import.meta.env.BASE_URL}catalog`,
         image: saleImage,
     },
 ];
