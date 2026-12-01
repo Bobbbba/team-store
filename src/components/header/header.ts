@@ -26,7 +26,7 @@ function generationHeader() {
         link.href = href;
         link.textContent = title;
 
-        if (href === '/catalog') {
+        if (href === '') {
             link.addEventListener('click', (event) => {
                 event.preventDefault();
                 renderCatalog();
